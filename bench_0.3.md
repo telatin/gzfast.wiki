@@ -75,3 +75,55 @@ Summary
 ```
 
 # Nanopore large dataset
+
+## M2 Ultra Studio Mac
+
+```
+hyperfine "./gzfast -dc $FILE"  "./gzfast -dc -t 1 $FILE" "gzip -dc $FILE" --max-runs 5 --warmup 1 --export-csv bench_release_$(basename ${FILE%.fastq.gz}).csv
+Benchmark 1: ./gzfast -dc tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     86.659 s ±  0.048 s    [User: 84.215 s, System: 1.979 s]
+  Range (min … max):   86.602 s … 86.718 s    5 runs
+
+Benchmark 2: ./gzfast -dc -t 1 tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     86.682 s ±  0.063 s    [User: 84.205 s, System: 1.991 s]
+  Range (min … max):   86.584 s … 86.756 s    5 runs
+
+Benchmark 3: gzip -dc tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     56.526 s ±  2.453 s    [User: 50.809 s, System: 4.264 s]
+  Range (min … max):   54.621 s … 59.338 s    5 runs
+
+  Warning: Statistical outliers were detected. Consider re-running this benchmark on a quiet system without any interferences from other programs. It might help to use the '--warmup' or '--prepare' options.
+
+Summary
+  gzip -dc tests/datasets/nanopore.fastq.gz ran
+    1.53 ± 0.07 times faster than ./gzfast -dc tests/datasets/nanopore.fastq.gz
+    1.53 ± 0.07 times faster than ./gzfast -dc -t 1 tests/datasets/nanopore.fastq.gz
+```
+## Linux (VM)
+```
+hyperfine "./gzfast -dc $FILE"  "./gzfast -dc -t 1 $FILE" "gzip -dc $FILE" --max-runs 5 --warmup 1 --export-csv bench_release_$(basename ${FILE%.fastq.gz}).csv
+Benchmark 1: ./gzfast -dc tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     93.450 s ±  1.827 s    [User: 92.548 s, System: 0.853 s]
+  Range (min … max):   92.613 s … 96.718 s    5 runs
+
+  Warning: Statistical outliers were detected. Consider re-running this benchmark on a quiet system without any interferences from other programs. It might help to use the '--warmup' or '--prepare' options.
+
+Benchmark 2: ./gzfast -dc -t 1 tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     92.630 s ±  0.023 s    [User: 91.744 s, System: 0.839 s]
+  Range (min … max):   92.607 s … 92.663 s    5 runs
+
+Benchmark 3: gzip -dc tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     185.390 s ±  1.227 s    [User: 184.056 s, System: 1.289 s]
+  Range (min … max):   184.698 s … 187.572 s    5 runs
+
+  Warning: The first benchmarking run for this command was significantly slower than the rest (187.572 s). This could be caused by (filesystem) caches that were not filled until after the first run. You are already using the '--warmup' option which helps to fill these caches before the actual benchmark. You can either try to increase the warmup count further or re-run this benchmark on a quiet system in case it was a random outlier. Alternatively, consider using the '--prepare' option to clear the caches before each timing run.
+
+Summary
+  ./gzfast -dc -t 1 tests/datasets/nanopore.fastq.gz ran
+    1.01 ± 0.02 times faster than ./gzfast -dc tests/datasets/nanopore.fastq.gz
+    2.00 ± 0.01 times faster than gzip -dc tests/datasets/nanopore.fastq.gz
+```
+
+##
+
+##
