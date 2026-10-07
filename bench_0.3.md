@@ -1,0 +1,53 @@
+## M1 Macbook pro
+
+## M2 Ultra Mac Studio
+
+```
+hyperfine "./gzfast -dc $FILE"  "./gzfast -dc -t 1 $FILE" "gzip -dc $FILE" --max-runs 5 --warmup 1 --export-csv bench_release_$(basename ${FILE%.fastq.gz}).csv
+Benchmark 1: ./gzfast -dc tests/datasets/ERR6797445_R1.fastq.gz
+  Time (mean ± σ):      9.304 s ±  0.026 s    [User: 9.043 s, System: 0.216 s]
+  Range (min … max):    9.285 s …  9.349 s    5 runs
+
+Benchmark 2: ./gzfast -dc -t 1 tests/datasets/ERR6797445_R1.fastq.gz
+  Time (mean ± σ):      9.312 s ±  0.041 s    [User: 9.052 s, System: 0.212 s]
+  Range (min … max):    9.281 s …  9.382 s    5 runs
+
+Benchmark 3: gzip -dc tests/datasets/ERR6797445_R1.fastq.gz
+  Time (mean ± σ):      5.303 s ±  0.050 s    [User: 4.638 s, System: 0.602 s]
+  Range (min … max):    5.241 s …  5.374 s    5 runs
+
+Summary
+  gzip -dc tests/datasets/ERR6797445_R1.fastq.gz ran
+    1.75 ± 0.02 times faster than ./gzfast -dc tests/datasets/ERR6797445_R1.fastq.gz
+    1.76 ± 0.02 times faster than ./gzfast -dc -t 1 tests/datasets/ERR6797445_R1.fastq.gz
+```
+## Linux (CLIMB)
+```
+Summary
+  ./gzfast -dc -t 1 tests/datasets/ERR6797445_R1.fastq.gz ran
+    1.02 ± 0.02 times faster than ./gzfast -dc tests/datasets/ERR6797445_R1.fastq.gz
+    1.93 ± 0.02 times faster than gzip -dc tests/datasets/ERR6797445_R1.fastq.gz
+```
+
+## Linux (VM)
+
+```
+hyperfine "./gzfast -dc $FILE"  "./gzfast -dc -t 1 $FILE" "gzip -dc $FILE" --max-runs 5 --warmup 1 --export-csv bench_release_$(basename ${FILE%.fastq.gz}).csv
+Benchmark 1: ./gzfast -dc tests/datasets/ERR6797445_R1.fastq.gz
+  Time (mean ± σ):     10.911 s ±  0.002 s    [User: 10.743 s, System: 0.163 s]
+  Range (min … max):   10.910 s … 10.915 s    5 runs
+
+Benchmark 2: ./gzfast -dc -t 1 tests/datasets/ERR6797445_R1.fastq.gz
+  Time (mean ± σ):     10.902 s ±  0.002 s    [User: 10.742 s, System: 0.155 s]
+  Range (min … max):   10.900 s … 10.904 s    5 runs
+
+Benchmark 3: gzip -dc tests/datasets/ERR6797445_R1.fastq.gz
+ ⠸ Initial time measurement       ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ETA 00:00:00
+  Time (mean ± σ):     24.574 s ±  0.026 s    [User: 24.349 s, System: 0.212 s]
+  Range (min … max):   24.540 s … 24.603 s    5 runs
+
+Summary
+  ./gzfast -dc -t 1 tests/datasets/ERR6797445_R1.fastq.gz ran
+    1.00 ± 0.00 times faster than ./gzfast -dc tests/datasets/ERR6797445_R1.fastq.gz
+    2.25 ± 0.00 times faster than gzip -dc tests/datasets/ERR6797445_R1.fastq.gz
+```
