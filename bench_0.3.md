@@ -1,3 +1,5 @@
+# Illumina dataset
+
 ## M1 Macbook pro
 
 ## M2 Ultra Mac Studio
@@ -51,3 +53,5 @@ Summary
     1.00 ± 0.00 times faster than ./gzfast -dc tests/datasets/ERR6797445_R1.fastq.gz
     2.25 ± 0.00 times faster than gzip -dc tests/datasets/ERR6797445_R1.fastq.gz
 ```
+
+# Nanopore large dataset
