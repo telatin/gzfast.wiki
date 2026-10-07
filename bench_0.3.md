@@ -124,6 +124,33 @@ Summary
     2.00 ± 0.01 times faster than gzip -dc tests/datasets/nanopore.fastq.gz
 ```
 
-##
+## M1 Macbook
+
+```
+hyperfine "./gzfast -dc $FILE"  "./gzfast -dc -t 1 $FILE" "gzip -dc $FILE" --max-runs 5 --warmup 1 --export-csv bench_$(basename ${FILE%.fastq.gz}).csv
+Benchmark 1: ./gzfast -dc tests/datasets/nanopore.fastq.gz
+ ⠦ Current estimate: 91.629 s     █████████████████████████████████████████████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ETA 00:03:03 ^C
+telatina@N121515:[gzfast]: hyperfine "./gzfast -dc $FILE"  "./gzfast -dc -t 1 $FILE" "gzip -dc $FILE" --max-runs 5 --warmup 1 --export-csv bench_$(basename ${FILE%.fastq.gz}).csv
+Benchmark 1: ./gzfast -dc tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     91.331 s ±  0.480 s    [User: 89.263 s, System: 1.702 s]
+  Range (min … max):   91.030 s … 92.181 s    5 runs
+ 
+Benchmark 2: ./gzfast -dc -t 1 tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     91.289 s ±  0.502 s    [User: 89.262 s, System: 1.641 s]
+  Range (min … max):   91.023 s … 92.187 s    5 runs
+ 
+  Warning: The first benchmarking run for this command was significantly slower than the rest (92.187 s). This could be caused by (filesystem) caches that were not filled until after the first run. You are already using the '--warmup' option which helps to fill these caches before the actual benchmark. You can either try to increase the warmup count further or re-run this benchmark on a quiet system in case it was a random outlier. Alternatively, consider using the '--prepare' option to clear the caches before each timing run.
+ 
+Benchmark 3: gzip -dc tests/datasets/nanopore.fastq.gz
+  Time (mean ± σ):     57.975 s ±  0.442 s    [User: 53.468 s, System: 4.201 s]
+  Range (min … max):   57.733 s … 58.764 s    5 runs
+ 
+  Warning: Statistical outliers were detected. Consider re-running this benchmark on a quiet system without any interferences from other programs. It might help to use the '--warmup' or '--prepare' options.
+ 
+Summary
+  gzip -dc tests/datasets/nanopore.fastq.gz ran
+    1.57 ± 0.01 times faster than ./gzfast -dc -t 1 tests/datasets/nanopore.fastq.gz
+    1.58 ± 0.01 times faster than ./gzfast -dc tests/datasets/nanopore.fastq.gz
+```
 
 ##
