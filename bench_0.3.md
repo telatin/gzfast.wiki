@@ -2,6 +2,26 @@
 
 ## M1 Macbook pro
 
+```
+hyperfine "./gzfast -dc $FILE"  "./gzfast -dc -t 1 $FILE" "gzip -dc $FILE" --max-runs 5 --warmup 1 --export-csv bench_$(basename ${FILE%.fastq.gz}).csv
+Benchmark 1: ./gzfast -dc tests/datasets/ERR6797445_R1.fastq.gz
+  Time (mean ± σ):      9.964 s ±  0.078 s    [User: 9.760 s, System: 0.168 s]
+  Range (min … max):    9.885 s … 10.061 s    5 runs
+ 
+Benchmark 2: ./gzfast -dc -t 1 tests/datasets/ERR6797445_R1.fastq.gz
+  Time (mean ± σ):     10.275 s ±  0.426 s    [User: 9.802 s, System: 0.206 s]
+  Range (min … max):    9.923 s … 10.955 s    5 runs
+ 
+Benchmark 3: gzip -dc tests/datasets/ERR6797445_R1.fastq.gz
+  Time (mean ± σ):      5.660 s ±  0.019 s    [User: 4.939 s, System: 0.704 s]
+  Range (min … max):    5.642 s …  5.682 s    5 runs
+ 
+Summary
+  gzip -dc tests/datasets/ERR6797445_R1.fastq.gz ran
+    1.76 ± 0.02 times faster than ./gzfast -dc tests/datasets/ERR6797445_R1.fastq.gz
+    1.82 ± 0.08 times faster than ./gzfast -dc -t 1 tests/datasets/ERR6797445_R1.fastq.gz
+```
+
 ## M2 Ultra Mac Studio
 
 ```
